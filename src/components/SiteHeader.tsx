@@ -17,12 +17,16 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--color-border)] bg-[var(--color-canvas)]/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[720px] items-center justify-between px-6 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-[1040px] items-center justify-between px-5 sm:px-8">
         <Link
           href="/"
-          className="inline-flex min-h-[44px] items-center text-[15px] font-semibold tracking-[-0.02em] text-[var(--color-ink)]"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 font-[var(--font-display)] text-[15px] font-semibold tracking-[-0.02em] text-[var(--color-ink)]"
         >
-          {SITE_PROFILE.shortName}
+          <span className="inline-flex h-6 w-6 items-center justify-center rounded-[6px] bg-[var(--color-ink)] font-mono text-[12px] font-semibold text-[var(--color-canvas)]">
+            S
+          </span>
+          <span className="sm:hidden">{SITE_PROFILE.shortName}</span>
+          <span className="hidden sm:inline">{SITE_PROFILE.name}</span>
         </Link>
 
         <nav
@@ -39,9 +43,9 @@ export function SiteHeader() {
             >
               {hovered === item.href && (
                 <motion.span
-                  layoutId="header-nav-pill"
+                  layoutId="bento-nav-pill"
                   transition={SPRING_CRISP}
-                  className="absolute inset-x-0 inset-y-2 -z-10 rounded-[var(--radius-sm)] bg-[var(--color-subtle)]"
+                  className="absolute inset-x-0 inset-y-2 -z-10 rounded-[var(--radius-sm)] bg-[var(--color-well)]"
                 />
               )}
               <span>{item.label}</span>

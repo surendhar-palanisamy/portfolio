@@ -4,13 +4,13 @@ import { CopyEmailButton } from "./MotionPrimitives";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-[var(--color-border)]">
-      <div className="mx-auto flex max-w-[720px] flex-col gap-6 px-6 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+    <footer className="mt-16 border-t border-[var(--color-border)]">
+      <div className="mx-auto flex max-w-[1040px] flex-col gap-4 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <div>
-          <p className="text-[14px] font-medium text-[var(--color-ink)]">
+          <p className="font-[var(--font-display)] text-[14px] font-semibold text-[var(--color-ink)]">
             {SITE_PROFILE.name}
           </p>
-          <p className="mt-1 font-mono text-[12px] text-[var(--color-ink-tertiary)]">
+          <p className="mt-0.5 font-mono text-[12px] text-[var(--color-ink-tertiary)]">
             {SITE_PROFILE.location} · {SITE_PROFILE.timezone}
           </p>
         </div>

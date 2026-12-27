@@ -97,8 +97,8 @@ export function CopyEmailButton({
 
   const baseClasses =
     variant === "pill"
-      ? "inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-4 text-[14px] font-medium text-[var(--color-ink)] shadow-[0_1px_2px_rgba(17,17,19,0.04)] cursor-pointer"
-      : "inline-flex min-h-[44px] items-center gap-1.5 text-[14px] font-medium text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] cursor-pointer";
+      ? "inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-3.5 text-[13px] font-medium text-[var(--color-ink)] shadow-[0_1px_2px_rgba(17,17,19,0.04)] cursor-pointer"
+      : "inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap text-[14px] font-medium text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] cursor-pointer";
 
   return (
     <motion.button
