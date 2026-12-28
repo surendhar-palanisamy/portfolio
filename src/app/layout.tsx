@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { MotionProvider } from "@/components/MotionPrimitives";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -56,6 +57,7 @@ export default function RootLayout({
           <main>{children}</main>
           <SiteFooter />
         </MotionProvider>
+        <Analytics />
       </body>
     </html>
   );
