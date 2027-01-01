@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { MotionProvider } from "@/components/MotionPrimitives";
+import { PostHogProvider } from "@/components/PostHogProvider";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SITE_PROFILE } from "@/data/portfolio";
@@ -52,11 +53,13 @@ export default function RootLayout({
       className={`${jakarta.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen antialiased">
-        <MotionProvider>
-          <SiteHeader />
-          <main>{children}</main>
-          <SiteFooter />
-        </MotionProvider>
+        <PostHogProvider>
+          <MotionProvider>
+            <SiteHeader />
+            <main>{children}</main>
+            <SiteFooter />
+          </MotionProvider>
+        </PostHogProvider>
         <Analytics />
       </body>
     </html>

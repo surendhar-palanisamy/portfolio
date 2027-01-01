@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import {
   CASE_STUDIES,
@@ -7,6 +6,7 @@ import {
   STACK_GROUPS,
 } from "@/data/portfolio";
 import { InteractiveCard, Reveal } from "@/components/MotionPrimitives";
+import { TrackedLink } from "@/components/TrackedLink";
 import {
   ModalGpuPlayground,
   SchemaCrawlerPlayground,
@@ -102,12 +102,14 @@ export default function HomePage() {
                 </div>
 
                 <h3 className="mt-3 font-[var(--font-display)] text-[22px] font-semibold leading-[1.25] tracking-[-0.02em] text-[var(--color-ink)]">
-                  <Link
+                  <TrackedLink
                     href={`/work/${gpuStudy.slug}`}
+                    label={gpuStudy.shortLabel}
+                    section="work_grid"
                     className="hover:text-[var(--color-accent)]"
                   >
                     {gpuStudy.title}
-                  </Link>
+                  </TrackedLink>
                 </h3>
 
                 <p className="mt-3 text-[14px] leading-[1.65] text-[var(--color-ink-secondary)]">
@@ -125,13 +127,15 @@ export default function HomePage() {
                   ))}
                 </div>
 
-                <Link
+                <TrackedLink
                   href={`/work/${gpuStudy.slug}`}
+                  label={`${gpuStudy.shortLabel} breakdown`}
+                  section="work_grid"
                   className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 text-[14px] font-medium text-[var(--color-accent)] hover:underline"
                 >
                   <span>Read full breakdown</span>
                   <ArrowRight className="h-4 w-4" />
-                </Link>
+                </TrackedLink>
               </div>
 
               <div className="lg:col-span-7">
@@ -156,12 +160,14 @@ export default function HomePage() {
                 </div>
 
                 <h3 className="mt-2.5 font-[var(--font-display)] text-[20px] font-semibold leading-[1.28] tracking-[-0.02em] text-[var(--color-ink)]">
-                  <Link
+                  <TrackedLink
                     href={`/work/${videoStudy.slug}`}
+                    label={videoStudy.shortLabel}
+                    section="work_grid"
                     className="hover:text-[var(--color-accent)]"
                   >
                     {videoStudy.title}
-                  </Link>
+                  </TrackedLink>
                 </h3>
 
                 <p className="mt-2 text-[14px] leading-[1.6] text-[var(--color-ink-secondary)]">
@@ -184,13 +190,15 @@ export default function HomePage() {
                     </span>
                   ))}
                 </div>
-                <Link
+                <TrackedLink
                   href={`/work/${videoStudy.slug}`}
+                  label={`${videoStudy.shortLabel} breakdown`}
+                  section="work_grid"
                   className="ml-auto inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-[14px] font-medium text-[var(--color-accent)] hover:underline"
                 >
                   <span>Breakdown</span>
                   <ArrowRight className="h-4 w-4" />
-                </Link>
+                </TrackedLink>
               </div>
             </InteractiveCard>
           </Reveal>
@@ -208,12 +216,14 @@ export default function HomePage() {
                 </div>
 
                 <h3 className="mt-2.5 font-[var(--font-display)] text-[20px] font-semibold leading-[1.28] tracking-[-0.02em] text-[var(--color-ink)]">
-                  <Link
+                  <TrackedLink
                     href={`/work/${aiStudy.slug}`}
+                    label={aiStudy.shortLabel}
+                    section="work_grid"
                     className="hover:text-[var(--color-accent)]"
                   >
                     {aiStudy.title}
-                  </Link>
+                  </TrackedLink>
                 </h3>
 
                 <p className="mt-2 text-[14px] leading-[1.6] text-[var(--color-ink-secondary)]">
@@ -236,13 +246,15 @@ export default function HomePage() {
                     </span>
                   ))}
                 </div>
-                <Link
+                <TrackedLink
                   href={`/work/${aiStudy.slug}`}
+                  label={`${aiStudy.shortLabel} breakdown`}
+                  section="work_grid"
                   className="ml-auto inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-[14px] font-medium text-[var(--color-accent)] hover:underline"
                 >
                   <span>Breakdown</span>
                   <ArrowRight className="h-4 w-4" />
-                </Link>
+                </TrackedLink>
               </div>
             </InteractiveCard>
           </Reveal>

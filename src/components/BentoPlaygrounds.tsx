@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Clock, Cpu, Radio, Sparkles, Terminal } from "lucide-react";
 import { SITE_PROFILE } from "@/data/portfolio";
+import { trackPortfolioCtaClick } from "@/lib/analytics";
 import {
   CopyEmailButton,
   EASE_OUT_APPLE,
@@ -63,6 +64,13 @@ export function StatusTile() {
           href={SITE_PROFILE.xUrl}
           target="_blank"
           rel="noreferrer"
+          onClick={() =>
+            trackPortfolioCtaClick({
+              label: "Message on X",
+              href: SITE_PROFILE.xUrl,
+              section: "hero_status",
+            })
+          }
           whileHover={{ y: -1 }}
           whileTap={{ scale: 0.98 }}
           transition={SPRING_CRISP}
@@ -73,11 +81,22 @@ export function StatusTile() {
         </motion.a>
 
         <div className="grid grid-cols-2 gap-2">
-          <CopyEmailButton email={SITE_PROFILE.email} variant="pill" />
+          <CopyEmailButton
+            email={SITE_PROFILE.email}
+            variant="pill"
+            section="hero_status"
+          />
           <motion.a
             href={SITE_PROFILE.githubUrl}
             target="_blank"
             rel="noreferrer"
+            onClick={() =>
+              trackPortfolioCtaClick({
+                label: "GitHub",
+                href: SITE_PROFILE.githubUrl,
+                section: "hero_status",
+              })
+            }
             whileHover={{ y: -1 }}
             whileTap={{ scale: 0.98 }}
             transition={SPRING_CRISP}

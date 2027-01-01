@@ -4,6 +4,10 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Check, Copy } from "lucide-react";
+import {
+  type PortfolioCtaSection,
+  trackPortfolioCtaClick,
+} from "@/lib/analytics";
 
 export const SPRING_CRISP = {
   type: "spring" as const,
@@ -79,13 +83,20 @@ export function LiveStatusDot() {
 export function CopyEmailButton({
   email,
   variant = "pill",
+  section = "footer",
 }: {
   email: string;
   variant?: "pill" | "inline";
+  section?: PortfolioCtaSection;
 }) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
+    trackPortfolioCtaClick({
+      label: "Copy email",
+      href: `mailto:${email}`,
+      section,
+    });
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);

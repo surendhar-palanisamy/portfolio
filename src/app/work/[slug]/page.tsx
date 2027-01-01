@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { CASE_STUDIES } from "@/data/portfolio";
 import { Reveal } from "@/components/MotionPrimitives";
+import { TrackedLink } from "@/components/TrackedLink";
 import {
   ModalGpuPlayground,
   SchemaCrawlerPlayground,
@@ -142,8 +143,10 @@ export default async function CaseStudyPage({
             </div>
           </div>
 
-          <Link
+          <TrackedLink
             href={`/work/${nextStudy.slug}`}
+            label={`Next: ${nextStudy.shortLabel}`}
+            section="case_study"
             className="bento-tile group flex min-h-[64px] items-center justify-between gap-4 px-6 py-4"
           >
             <div>
@@ -155,7 +158,7 @@ export default async function CaseStudyPage({
               </p>
             </div>
             <ArrowRight className="h-4 w-4 shrink-0 text-[var(--color-ink-tertiary)] group-hover:text-[var(--color-accent)]" />
-          </Link>
+          </TrackedLink>
         </section>
       </Reveal>
     </article>

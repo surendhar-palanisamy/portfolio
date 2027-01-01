@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { SITE_PROFILE } from "@/data/portfolio";
 import { CopyEmailButton } from "./MotionPrimitives";
+import { TrackedLink } from "./TrackedLink";
 
 export function SiteFooter() {
   return (
@@ -16,25 +17,33 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-wrap items-center gap-5 sm:flex-nowrap">
-          <a
+          <TrackedLink
             href={SITE_PROFILE.xUrl}
+            label="X"
+            section="footer"
             target="_blank"
             rel="noreferrer"
             className="inline-flex min-h-[44px] shrink-0 items-center gap-1 text-[14px] font-medium text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
           >
             <span>X</span>
             <ArrowUpRight className="h-3.5 w-3.5 text-[var(--color-ink-tertiary)]" />
-          </a>
-          <a
+          </TrackedLink>
+          <TrackedLink
             href={SITE_PROFILE.githubUrl}
+            label="GitHub"
+            section="footer"
             target="_blank"
             rel="noreferrer"
             className="inline-flex min-h-[44px] shrink-0 items-center gap-1 text-[14px] font-medium text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
           >
             <span>GitHub</span>
             <ArrowUpRight className="h-3.5 w-3.5 text-[var(--color-ink-tertiary)]" />
-          </a>
-          <CopyEmailButton email={SITE_PROFILE.email} variant="inline" />
+          </TrackedLink>
+          <CopyEmailButton
+            email={SITE_PROFILE.email}
+            variant="inline"
+            section="footer"
+          />
         </div>
       </div>
     </footer>
